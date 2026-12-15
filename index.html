@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>拼音乐园</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;text-align:center;font-family:Arial,sans-serif;background:linear-gradient(#ffe4f2,#e7e4ff);color:#633e75;padding:18px}
+
+h1{font-size:30px;color:#e65c9b}
+
+h2{color:#a34b9c}
+
+.panel{background:white;border-radius:22px;padding:20px;margin:15px auto;max-width:500px;box-shadow:0 4px 15px #d9b9df}
+
+button{border:0;border-radius:18px;background:#ff91bf;color:white;font-size:20px;padding:14px 22px;margin:8px;cursor:pointer}
+
+button:active{transform:scale(.96)}
+
+.pinyin{font-size:48px;color:#8d58c2;font-weight:bold;margin:20px}
+
+#answer{font-size:24px;min-height:35px}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌈 拼音乐园 🌈</h1>
+
+<h2>🐱 Hello Kitty · 美乐蒂 · 酷洛米 🐰</h2>
+
+<div class="panel">
+
+<h2>📖 拼音课堂</h2>
+
+<div class="pinyin" id="py">b</div>
+
+<div id="meaning">声母 b</div>
+
+<button onclick="prev()">⬅ 上一个</button>
+
+<button onclick="speak()">🔊 听发音</button>
+
+<button onclick="next()">下一个 ➡</button>
+
+</div>
+
+<div class="panel">
+
+<h2>⭐ 趣味闯关</h2>
+
+<div id="question">请找出声母 b</div>
+
+<div id="answers"></div>
+
+<div id="answer"></div>
+
+</div>
+
+<div class="panel">
+
+<h2>🏆 我的学习奖励</h2>
+
+<div id="stars">⭐ 0</div>
+
+</div>
+
+<script>
+
+const letters=["b","p","m","f","d","t","n","l","g","k","h","j","q","x","zh","ch","sh","r","z","c","s","a","o","e","i","u","ü","ai","ei","ui","ao","ou","iu","ie","üe","er","an","en","in","un","ün","ang","eng","ing","ong"];
+
+let index=0,stars=0;
+
+function show(){document.getElementById("py").textContent=letters[index];document.getElementById("meaning").textContent="拼音："+letters[index]}
+
+function next(){index=(index+1)%letters.length;show()}
+
+function prev(){index=(index-1+letters.length)%letters.length;show()}
+
+function speak(){let u=new SpeechSynthesisUtterance(letters[index]);u.lang="zh-CN";speechSynthesis.speak(u)}
+
+function quiz(){
+
+let correct=letters[Math.floor(Math.random()*letters.length)];
+
+document.getElementById("question").textContent="请找出："+correct;
+
+let choices=[correct];
+
+while(choices.length<3){let x=letters[Math.floor(Math.random()*letters.length)];if(!choices.includes(x))choices.push(x)}
+
+choices.sort(()=>Math.random()-.5);
+
+document.getElementById("answers").innerHTML="";
+
+choices.forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=()=>{if(x===correct){stars++;document.getElementById("answer").textContent="答对啦！🎉";document.getElementById("stars").textContent="⭐ "+stars}else{document.getElementById("answer").textContent="再试一次，加油！"} };document.getElementById("answers").appendChild(b)})
+
+}
+
+quiz();
+
+</script>
+
+</body>
+
+</html>
